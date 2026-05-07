@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Franklin Classic Cars — American Muscle & European Classics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles/site.css" />
+<style>
+/* === Hero === */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+  padding: 0 0 80px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('assets/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.85) contrast(1.05);
+}
+.hero-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 90%, rgba(139,30,30,0.25), transparent 55%),
+    linear-gradient(180deg, rgba(10,8,5,0.55) 0%, rgba(10,8,5,0.35) 30%, rgba(10,8,5,0.55) 60%, rgba(10,8,5,0.85) 100%);
+}
+.hero-frame {
+  position: absolute; inset: 24px;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+}
+.hero-marks {
+  position: absolute; top: 100px; right: 80px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  color: var(--ink-3); text-transform: uppercase;
+  text-align: right; line-height: 2;
+}
+.hero-marks .dot { color: var(--brass); }
+.hero-content { position: relative; z-index: 2; width: 100%; }
+.hero-content .container { display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: end; }
+.hero-eyebrow { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.hero-eyebrow .line { width: 48px; height: 1px; background: var(--brass); }
+.hero h1 {
+  font-size: clamp(56px, 9vw, 144px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  max-width: 14ch;
+}
+.hero h1 .it { font-style: italic; font-weight: 400; color: var(--brass); }
+.hero-meta {
+  display: flex; flex-direction: column; gap: 24px;
+  text-align: right;
+  padding-bottom: 12px;
+}
+.hero-meta .stat { }
+.hero-meta .stat-num {
+  font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--ink);
+}
+.hero-meta .stat-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  color: var(--ink-3); text-transform: uppercase; margin-top: 6px;
+}
+.hero-foot {
+  position: relative; z-index: 2; margin-top: 50px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 30px; border-top: 1px solid var(--rule);
+}
+.hero-tag {
+  font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--ink-2);
+  max-width: 50ch;
+}
+.hero-actions { display: flex; gap: 14px; }
+@media (max-width: 880px) {
+  .hero-content .container { grid-template-columns: 1fr; }
+  .hero-meta { text-align: left; flex-direction: row; gap: 30px; }
+  .hero-meta .stat-num { font-size: 36px; }
+  .hero-foot { flex-direction: column; gap: 24px; align-items: flex-start; }
+  .hero-marks { display: none; }
+}
+
+/* === Specialties === */
+.specs { background: #120e0a; }
+.specs-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.spec {
+  background: #120e0a;
+  padding: 64px 56px;
+  position: relative;
+  display: flex; flex-direction: column; gap: 28px;
+  min-height: 540px;
+  transition: background 0.4s;
+}
+.spec:hover { background: #1a1410; }
+.spec .imgph { aspect-ratio: 16/10; }
+.spec-num {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  color: var(--brass);
+}
+.spec h3 { font-size: 38px; }
+.spec h3 .it { font-style: italic; color: var(--brass); }
+.spec p { font-size: 15px; max-width: 42ch; }
+.spec-foot {
+  margin-top: auto; padding-top: 20px; border-top: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.spec-foot .makes { color: var(--ink-3); }
+.spec-foot .arrow { color: var(--brass); }
+@media (max-width: 880px) {
+  .specs-grid { grid-template-columns: 1fr; }
+  .spec { padding: 40px 28px; min-height: auto; }
+}
+
+/* === Featured === */
+.featured-head {
+  display: flex; justify-content: space-between; align-items: end;
+  margin-bottom: 60px; gap: 40px;
+}
+.featured-head h2 { max-width: 18ch; }
+.featured-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px;
+  grid-template-rows: 460px 280px;
+}
+.feat {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.feat:nth-child(1) { grid-row: 1 / 3; }
+.feat .imgph { position: absolute; inset: 0; }
+.feat .feat-info {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 28px;
+  background: linear-gradient(0deg, rgba(10,8,5,0.95) 0%, rgba(10,8,5,0.6) 60%, transparent 100%);
+  z-index: 2;
+}
+.feat .feat-meta {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  color: var(--brass); text-transform: uppercase; margin-bottom: 8px;
+}
+.feat h3 { font-size: 28px; }
+.feat:nth-child(1) h3 { font-size: 44px; }
+.feat .feat-spec {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+  color: var(--ink-3); margin-top: 8px; text-transform: uppercase;
+}
+@media (max-width: 880px) {
+  .featured-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .feat:nth-child(1) { grid-row: auto; }
+  .feat { aspect-ratio: 16/10; }
+  .featured-head { flex-direction: column; align-items: flex-start; }
+}
+
+/* === Process === */
+.process { background: #0e0a07; }
+.process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.process-list { list-style: none; padding: 0; margin: 0; }
+.process-list li {
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: 60px 1fr; gap: 24px;
+  align-items: start;
+  cursor: pointer;
+  transition: padding-left 0.3s;
+}
+.process-list li:hover { padding-left: 12px; }
+.process-list li:last-child { border-bottom: 1px solid var(--rule); }
+.process-list .num {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  color: var(--brass); padding-top: 8px;
+}
+.process-list .step h4 {
+  font-family: var(--serif); font-size: 28px; font-weight: 400; margin-bottom: 6px;
+}
+.process-list .step h4 .it { font-style: italic; color: var(--brass); }
+.process-list .step p { font-size: 14px; color: var(--ink-3); margin: 0; }
+.process-image .imgph { aspect-ratio: 4/5; }
+@media (max-width: 880px) {
+  .process-grid { grid-template-columns: 1fr; gap: 40px; }
+  .process-image { order: -1; }
+  .process-image .imgph { aspect-ratio: 16/10; }
+}
+
+/* === Testimonial === */
+.testimonial { padding: 160px 0; text-align: center; background: #120e0a; }
+.testimonial blockquote {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.25; max-width: 28ch; margin: 0 auto 40px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.testimonial blockquote::before { content: "“ "; color: var(--brass); }
+.testimonial blockquote::after { content: " ”"; color: var(--brass); }
+.testimonial cite {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  color: var(--ink-3); text-transform: uppercase; font-style: normal;
+}
+
+/* === CTA strip === */
+.cta-strip {
+  padding: 120px 0; background: #0a0805;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.cta-strip .container { display: grid; grid-template-columns: 1.5fr 1fr; gap: 80px; align-items: center; }
+.cta-strip h2 { font-size: clamp(40px, 5vw, 76px); }
+.cta-strip h2 .it { font-style: italic; color: var(--brass); }
+.cta-strip .actions { display: flex; flex-direction: column; gap: 16px; }
+.cta-strip .actions .btn { justify-content: space-between; }
+@media (max-width: 880px) {
+  .cta-strip .container { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* === Marquee strip === */
+.marquee {
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 22px 0; overflow: hidden; background: #0e0a07;
+}
+.marquee-track {
+  display: flex; gap: 60px; white-space: nowrap;
+  animation: marquee 60s linear infinite;
+  font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink-2);
+}
+.marquee-track .dot { color: var(--brass); margin: 0 30px; font-style: normal; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="index.html">
+    <div class="brand-mark">F</div>
+    <div class="brand-name">Franklin Classic Cars<small>Est. Tennessee</small></div>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="mobile-cta">Inquire →</a>
+  </div>
+  <a class="nav-cta" href="contact.html">Inquire</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="hero-bg"></div>
+  <div class="hero-frame"></div>
+  <div class="hero-marks">
+    <div>N 35° 55′ 30″</div>
+    <div>W 86° 52′ 8″</div>
+    <div class="dot">— Franklin, TN —</div>
+  </div>
+  <div class="hero-content">
+    <div class="container">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="line"></span>
+          <span class="eyebrow">Vintage · Classic · Modern Collector</span>
+        </div>
+        <h1>American muscle.<br/><span class="it">European</span> classics.</h1>
+      </div>
+      <div class="hero-meta">
+        <div class="stat">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Years curating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">No-fee</div>
+          <div class="stat-label">Consignment</div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="hero-foot">
+        <p class="hero-tag">A boutique dealer of cool & collectible automobiles. We buy, sell, locate, and consign — privately, patiently, and on your terms.</p>
+        <div class="hero-actions">
+          <a href="portfolio.html" class="btn btn-primary">View Inventory <span class="arrow">→</span></a>
+          <a href="services.html" class="btn btn-ghost">Our Services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Shelby</span><span class="dot">✦</span>
+    <span>Porsche</span><span class="dot">✦</span>
+    <span>Corvette</span><span class="dot">✦</span>
+    <span>Mercedes-Benz</span><span class="dot">✦</span>
+    <span>Pontiac GTO</span><span class="dot">✦</span>
+    <span>Jaguar</span><span class="dot">✦</span>
+    <span>Mustang</span><span class="dot">✦</span>
+    <span>Alfa Romeo</span><span class="dot">✦</span>
+    <span>Camaro</span><span class="dot">✦</span>
+    <span>BMW</span><span class="dot">✦</span>
+    <span>Land Rover</span><span class="dot">✦</span>
+    <span>Dodge Challenger</span><span class="dot">✦</span>
+    <span>Shelby</span><span class="dot">✦</span>
+    <span>Porsche</span><span class="dot">✦</span>
+    <span>Corvette</span><span class="dot">✦</span>
+    <span>Mercedes-Benz</span><span class="dot">✦</span>
+    <span>Pontiac GTO</span><span class="dot">✦</span>
+    <span>Jaguar</span><span class="dot">✦</span>
+    <span>Mustang</span><span class="dot">✦</span>
+    <span>Alfa Romeo</span><span class="dot">✦</span>
+    <span>Camaro</span><span class="dot">✦</span>
+    <span>BMW</span><span class="dot">✦</span>
+    <span>Land Rover</span><span class="dot">✦</span>
+    <span>Dodge Challenger</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ============ SPECIALTIES ============ -->
+<section class="section specs" data-screen-label="02 Specialties">
+  <div class="container">
+    <div class="reveal" style="margin-bottom: 60px;">
+      <div class="eyebrow" style="margin-bottom: 16px;">— Two Pedigrees, One Garage —</div>
+      <h2>We trade in the cool<br/><span class="serif-italic" style="color: var(--brass)">and the collectible.</span></h2>
+    </div>
+    <div class="specs-grid reveal">
+      <div class="spec">
+        <div class="imgph has-img" style="aspect-ratio: 16/10;">
+          <img src="assets/car-1.jpeg" alt="American classic — Corvette" />
+        </div>
+        <div>
+          <div class="spec-num">Specialty 01</div>
+          <h3 style="margin-top: 8px;">American <span class="it">Muscle</span></h3>
+          <p>Big block thunder. Pavement-warping torque. From numbers-matching Boss 429s to driver-grade restomods, we hunt the cars that defined a decade of speed — and still raise the hair on your arms when you turn the key.</p>
+        </div>
+        <div class="spec-foot">
+          <span class="makes">Shelby · GTO · Camaro · 'Cuda</span>
+          <a href="portfolio.html?cat=american" class="arrow">Browse →</a>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="imgph has-img" style="aspect-ratio: 16/10;">
+          <img src="assets/car-3.jpg" alt="European classic — Porsche 911" />
+        </div>
+        <div>
+          <div class="spec-num">Specialty 02</div>
+          <h3 style="margin-top: 8px;">European <span class="it">Classics</span></h3>
+          <p>Coachwork, mechanical purity, and quiet provenance. Air-cooled Porsches, hand-built Mercedes, sorted Alfas. We source vetted European examples to spec — for collectors who'd rather drive than restore.</p>
+        </div>
+        <div class="spec-foot">
+          <span class="makes">Porsche · Mercedes · Jaguar · Alfa</span>
+          <a href="portfolio.html?cat=european" class="arrow">Browse →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED ============ -->
+<section class="section" data-screen-label="03 Featured">
+  <div class="container">
+    <div class="featured-head reveal">
+      <div>
+        <div class="eyebrow" style="margin-bottom: 16px;">— Currently in the Showroom —</div>
+        <h2>Featured <span class="serif-italic" style="color: var(--brass)">inventory.</span></h2>
+      </div>
+      <a href="portfolio.html" class="btn btn-ghost">All Vehicles <span class="arrow">→</span></a>
+    </div>
+    <div class="featured-grid reveal">
+      <div class="feat">
+        <div class="imgph has-img"><img src="assets/car-1.jpeg" alt="Chevrolet Corvette" /></div>
+        <div class="feat-info">
+          <div class="feat-meta">Chevrolet · American Muscle</div>
+          <h3>Corvette Stingray</h3>
+          <div class="feat-spec">Big-block V8 · Convertible · Red</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="imgph has-img"><img src="assets/car-3.jpg" alt="Porsche 911 Carrera" /></div>
+        <div class="feat-info">
+          <div class="feat-meta">1988 · European</div>
+          <h3>Porsche 911 Carrera</h3>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="imgph has-img"><img src="assets/car-2.jpeg" alt="International Scout" /></div>
+        <div class="feat-info">
+          <div class="feat-meta">Classic 4×4</div>
+          <h3>International Scout</h3>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="imgph has-img"><img src="assets/car-6.jpg" alt="Mercedes-Benz Pagoda interior" /></div>
+        <div class="feat-info">
+          <div class="feat-meta">European</div>
+          <h3>Mercedes-Benz Pagoda</h3>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="imgph has-img"><img src="assets/car-4.jpg" alt="International Scout — Nashville" /></div>
+        <div class="feat-info">
+          <div class="feat-meta">Classic 4×4 · Nashville</div>
+          <h3>Scout II</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section process" data-screen-label="04 Process">
+  <div class="container">
+    <div class="process-grid">
+      <div class="reveal">
+        <div class="eyebrow" style="margin-bottom: 16px;">— How It Works —</div>
+        <h2 style="margin-bottom: 28px;">Patient.<br/>Private.<br/><span class="serif-italic" style="color: var(--brass)">Personal.</span></h2>
+        <p class="lede" style="margin-bottom: 40px;">Every transaction is hand-walked from the first call to the final delivery. No floor pressure, no commission games — just the right car, found and finished the right way.</p>
+        <ol class="process-list">
+          <li>
+            <div class="num">/01</div>
+            <div class="step">
+              <h4><span class="it">Buy.</span></h4>
+              <p>We pay top dollar for quality vintage, classic, and modern collector vehicles — by appointment, no obligation.</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">/02</div>
+            <div class="step">
+              <h4><span class="it">Sell.</span></h4>
+              <p>Curated inventory only — we focus on the C-factors: cool & collectible.</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">/03</div>
+            <div class="step">
+              <h4><span class="it">Locate.</span></h4>
+              <p>Tell us the spec and budget; we source, inspect, and deliver to your door.</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">/04</div>
+            <div class="step">
+              <h4><span class="it">Consign.</span></h4>
+              <p>No-fee consignment. We agree on a price and run the marketing & sale on your behalf.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="process-image reveal">
+        <div class="imgph has-img">
+          <img src="assets/car-6.jpg" alt="Showroom detail — Pagoda interior" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section class="testimonial" data-screen-label="05 Testimonial">
+  <div class="container reveal">
+    <blockquote>The right kind of dealer — quiet, careful, and the car arrived better than described.</blockquote>
+    <cite>— Private Collector · Nashville, TN</cite>
+  </div>
+</section>
+
+<!-- ============ CTA STRIP ============ -->
+<section class="cta-strip" data-screen-label="06 CTA">
+  <div class="container reveal">
+    <h2>Have a car to sell, or one you've been chasing for <span class="it">years?</span></h2>
+    <div class="actions">
+      <a href="contact.html" class="btn btn-primary">Schedule a Private Evaluation <span class="arrow">→</span></a>
+      <a href="tel:+16158668964" class="btn">+1 (615) 866-8964 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom: 0;">
+        <div class="brand-mark">F</div>
+        <div class="brand-name">Franklin Classic Cars<small>Est. Tennessee</small></div>
+      </a>
+      <p class="footer-tag">Cool & collectible automobiles, sourced and sold the right way.</p>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li>Franklin, Tennessee</li>
+        <li>By appointment</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="tel:+16158668964">+1 (615) 866-8964</a></li>
+        <li><a href="mailto:franklinclassiccars@gmail.com">franklinclassiccars<br/>@gmail.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> Franklin Classic Cars</div>
+    <div>Tennessee · USA</div>
+  </div>
+</footer>
+
+<script src="scripts/site.js"></script>
+</body>
+</html>

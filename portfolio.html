@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio — Franklin Classic Cars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles/site.css" />
+<style>
+.portfolio-hero {
+  padding: 180px 0 60px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(184,153,104,0.08), transparent 60%),
+    linear-gradient(180deg, #0e0a07, #1a1410);
+  border-bottom: 1px solid var(--rule);
+}
+.portfolio-hero .container { display: grid; grid-template-columns: 1.5fr 1fr; gap: 80px; align-items: end; }
+.portfolio-hero .crumbs {
+  display: flex; gap: 14px; align-items: center; margin-bottom: 32px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  color: var(--ink-3); text-transform: uppercase;
+}
+.portfolio-hero .crumbs .sep { color: var(--brass); }
+.portfolio-hero h1 { font-size: clamp(56px, 8vw, 120px); margin-bottom: 24px; }
+.portfolio-hero h1 .it { font-style: italic; color: var(--brass); }
+.portfolio-hero .meta-side {
+  display: flex; flex-direction: column; gap: 16px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+  color: var(--ink-3); text-transform: uppercase;
+  text-align: right;
+}
+.portfolio-hero .meta-side strong { color: var(--brass); font-weight: 500; font-size: 28px; font-family: var(--serif); display: block; letter-spacing: -0.01em; }
+@media (max-width: 880px) {
+  .portfolio-hero { padding: 130px 0 40px; }
+  .portfolio-hero .container { grid-template-columns: 1fr; gap: 32px; }
+  .portfolio-hero .meta-side { text-align: left; }
+}
+
+/* === Filter bar === */
+.filters {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(14,11,8,0.92);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.filters-inner {
+  max-width: 1480px; margin: 0 auto;
+  padding: 18px 48px;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  justify-content: space-between;
+}
+.filters .group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.filters .label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  color: var(--ink-3); text-transform: uppercase; margin-right: 12px;
+}
+.chip {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: 1px solid var(--rule); color: var(--ink-2);
+  background: transparent; cursor: pointer;
+  transition: all 0.18s;
+}
+.chip:hover { border-color: var(--ink-2); color: var(--ink); }
+.chip.active { background: var(--brass); border-color: var(--brass); color: #1a1410; font-weight: 500; }
+.chip .count { color: var(--ink-3); margin-left: 6px; font-size: 9px; }
+.chip.active .count { color: #1a1410; opacity: 0.7; }
+@media (max-width: 880px) {
+  .filters-inner { padding: 14px 24px; gap: 12px; flex-direction: column; align-items: flex-start; }
+  .chip { padding: 6px 10px; font-size: 10px; }
+}
+
+/* === Grid === */
+.portfolio-grid-wrap { padding: 60px 0 120px; }
+.portfolio-grid {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px;
+  grid-auto-flow: dense;
+}
+.car {
+  position: relative; overflow: hidden; cursor: pointer;
+  border: 1px solid var(--rule);
+  transition: transform 0.4s, border-color 0.3s;
+  background: #120e0a;
+}
+.car:hover { border-color: var(--brass); transform: translateY(-4px); }
+.car .imgph { position: absolute; inset: 0; transition: transform 0.6s; }
+.car:hover .imgph { transform: scale(1.04); }
+.car .car-info {
+  position: relative; z-index: 2;
+  margin-top: auto; padding: 24px;
+  background: linear-gradient(0deg, rgba(10,8,5,0.95) 0%, rgba(10,8,5,0.7) 60%, transparent 100%);
+}
+.car { display: flex; flex-direction: column; }
+.car .car-meta {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  color: var(--brass); text-transform: uppercase; margin-bottom: 8px;
+  display: flex; gap: 12px; align-items: center;
+}
+.car .car-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--brass); }
+.car .car-meta .status { color: var(--ink-3); }
+.car .car-meta .status.sold { color: var(--oxblood-2); }
+.car h3 {
+  font-family: var(--serif); font-size: 24px; line-height: 1.1;
+  margin: 0; font-weight: 400;
+}
+.car .car-spec {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  color: var(--ink-3); margin-top: 8px; text-transform: uppercase;
+  opacity: 0; max-height: 0; transition: opacity 0.3s, max-height 0.3s, margin-top 0.3s;
+  overflow: hidden;
+}
+.car:hover .car-spec { opacity: 1; max-height: 40px; margin-top: 8px; }
+.car .price-tag {
+  position: absolute; top: 16px; right: 16px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 6px 12px; background: rgba(14,11,8,0.85);
+  border: 1px solid var(--rule); color: var(--ink);
+  z-index: 2;
+}
+.car .price-tag.sold { color: var(--oxblood-2); border-color: var(--oxblood-2); }
+
+/* sizes */
+.car.s-large   { grid-column: span 6; aspect-ratio: 16/11; }
+.car.s-medium  { grid-column: span 4; aspect-ratio: 4/3; }
+.car.s-small   { grid-column: span 3; aspect-ratio: 4/4; }
+.car.s-wide    { grid-column: span 8; aspect-ratio: 16/8; }
+.car.s-tall    { grid-column: span 4; aspect-ratio: 3/4; }
+@media (max-width: 1100px) {
+  .car.s-large, .car.s-wide { grid-column: span 12; }
+  .car.s-medium { grid-column: span 6; }
+  .car.s-small { grid-column: span 6; }
+  .car.s-tall { grid-column: span 6; }
+}
+@media (max-width: 600px) {
+  .car.s-large, .car.s-wide, .car.s-medium, .car.s-small, .car.s-tall { grid-column: span 12; aspect-ratio: 4/3; }
+}
+
+.car.hidden { display: none; }
+
+/* === Empty state === */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 80px 0; text-align: center;
+  font-family: var(--serif); font-style: italic; font-size: 24px;
+  color: var(--ink-3);
+}
+
+/* === Modal === */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(8,6,4,0.92);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  display: none;
+  opacity: 0; transition: opacity 0.3s;
+  overflow-y: auto;
+}
+.modal-backdrop.open { display: flex; opacity: 1; align-items: flex-start; }
+.modal {
+  width: min(1200px, 100%);
+  margin: 60px auto;
+  background: #120e0a;
+  border: 1px solid var(--rule);
+  position: relative;
+  transform: translateY(24px);
+  transition: transform 0.4s;
+}
+.modal-backdrop.open .modal { transform: none; }
+.modal-close {
+  position: absolute; top: 16px; right: 16px; z-index: 5;
+  width: 44px; height: 44px;
+  border: 1px solid var(--rule); background: rgba(14,11,8,0.85);
+  color: var(--ink); cursor: pointer;
+  font-family: var(--mono); font-size: 16px;
+  transition: all 0.2s;
+}
+.modal-close:hover { border-color: var(--brass); color: var(--brass); }
+.modal-hero { aspect-ratio: 16/9; position: relative; }
+.modal-hero .imgph { position: absolute; inset: 0; }
+.modal-body { padding: 48px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; }
+.modal-body .meta-row {
+  display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+  margin-bottom: 20px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  color: var(--brass); text-transform: uppercase;
+}
+.modal-body .meta-row .sep { color: var(--ink-3); }
+.modal-body h2 { font-size: clamp(36px, 4vw, 56px); margin-bottom: 24px; }
+.modal-body h2 .it { font-style: italic; color: var(--brass); }
+.modal-body .desc { font-size: 16px; line-height: 1.6; max-width: 56ch; margin-bottom: 32px; }
+.modal-body .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.modal-body .specs {
+  border-top: 1px solid var(--rule);
+}
+.modal-body .specs h4 {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  color: var(--brass); text-transform: uppercase; margin: 24px 0 16px; font-weight: 500;
+}
+.modal-body .specs dl {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  margin: 0;
+}
+.modal-body .specs dt {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  color: var(--ink-3); text-transform: uppercase;
+  padding: 14px 0 4px;
+}
+.modal-body .specs dd {
+  font-family: var(--serif); font-size: 18px;
+  margin: 0; padding: 0 0 14px; color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+@media (max-width: 880px) {
+  .modal { margin: 0; }
+  .modal-body { padding: 28px; grid-template-columns: 1fr; gap: 32px; }
+}
+
+body.modal-open { overflow: hidden; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="index.html">
+    <div class="brand-mark">F</div>
+    <div class="brand-name">Franklin Classic Cars<small>Est. Tennessee</small></div>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="mobile-cta">Inquire →</a>
+  </div>
+  <a class="nav-cta" href="contact.html">Inquire</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="portfolio-hero" data-screen-label="01 Hero">
+  <div class="container">
+    <div class="reveal">
+      <div class="crumbs">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <span>Portfolio</span>
+      </div>
+      <h1>The <span class="it">collection.</span></h1>
+      <p class="lede">Every car here was vetted, sourced, or sold by Franklin Classic Cars. Filter by era or origin — click any car for the full story.</p>
+    </div>
+    <div class="meta-side reveal">
+      <div><strong id="visible-count">14</strong> Cars on view</div>
+      <div><strong>1962—2008</strong> Year range</div>
+      <div><strong>2 Continents</strong> Sourcing</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILTERS ============ -->
+<section class="filters" data-screen-label="02 Filters">
+  <div class="filters-inner">
+    <div class="group">
+      <span class="label">Origin</span>
+      <button class="chip active" data-filter="origin" data-value="all">All <span class="count" id="c-origin-all"></span></button>
+      <button class="chip" data-filter="origin" data-value="american">American <span class="count" id="c-origin-american"></span></button>
+      <button class="chip" data-filter="origin" data-value="european">European <span class="count" id="c-origin-european"></span></button>
+    </div>
+    <div class="group">
+      <span class="label">Era</span>
+      <button class="chip active" data-filter="era" data-value="all">All</button>
+      <button class="chip" data-filter="era" data-value="60s">'60s</button>
+      <button class="chip" data-filter="era" data-value="70s">'70s</button>
+      <button class="chip" data-filter="era" data-value="80s">'80s+</button>
+    </div>
+    <div class="group">
+      <span class="label">Status</span>
+      <button class="chip active" data-filter="status" data-value="all">All</button>
+      <button class="chip" data-filter="status" data-value="available">Available</button>
+      <button class="chip" data-filter="status" data-value="sold">Sold</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRID ============ -->
+<section class="portfolio-grid-wrap" data-screen-label="03 Grid">
+  <div class="container">
+    <div class="portfolio-grid" id="grid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    <div class="modal-hero">
+      <div class="imgph" id="m-imgph"><div class="ph-label" id="m-ph">[ car-hero.jpg ]</div></div>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="meta-row">
+          <span id="m-year"></span><span class="sep">·</span>
+          <span id="m-origin"></span><span class="sep">·</span>
+          <span id="m-status"></span>
+        </div>
+        <h2 id="modal-title">Title</h2>
+        <p class="desc" id="m-desc"></p>
+        <div class="actions">
+          <a href="contact.html?inquire=1" class="btn btn-primary">Inquire <span class="arrow">→</span></a>
+          <a href="tel:+16158668964" class="btn btn-ghost">Call</a>
+        </div>
+      </div>
+      <div class="specs">
+        <h4>— Specifications —</h4>
+        <dl>
+          <dt>Engine</dt><dd id="m-engine">—</dd>
+          <dt>Transmission</dt><dd id="m-trans">—</dd>
+          <dt>Exterior</dt><dd id="m-ext">—</dd>
+          <dt>Interior</dt><dd id="m-int">—</dd>
+          <dt>Mileage</dt><dd id="m-miles">—</dd>
+          <dt>Stock #</dt><dd id="m-stock">—</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom: 0;">
+        <div class="brand-mark">F</div>
+        <div class="brand-name">Franklin Classic Cars<small>Est. Tennessee</small></div>
+      </a>
+      <p class="footer-tag">Cool & collectible automobiles, sourced and sold the right way.</p>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li>Franklin, Tennessee</li>
+        <li>By appointment</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="tel:+16158668964">+1 (615) 866-8964</a></li>
+        <li><a href="mailto:franklinclassiccars@gmail.com">franklinclassiccars<br/>@gmail.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> Franklin Classic Cars</div>
+    <div>Tennessee · USA</div>
+  </div>
+</footer>
+
+<script src="scripts/site.js"></script>
+<script>
+const CARS = [
+  { id:1,  title:"Corvette Stingray",      make:"Chevrolet", year:1967, origin:"american", era:"60s", status:"sold",      size:"s-large",
+    img:"assets/car-1.jpeg",
+    engine:"427 V8", trans:"4-speed manual", ext:"Rally Red", int:"Black", miles:"42,180", stock:"FCC-2401",
+    desc:"A big-block Stingray convertible in proper condition — the right combination of color, top, and driveline. Driven and enjoyed, with documented service history under our care." },
+  { id:2,  title:"Scout (Blue)",           make:"International", year:1972, origin:"american", era:"70s", status:"available", size:"s-medium",
+    img:"assets/car-2.jpeg",
+    engine:"345 V8", trans:"3-speed automatic", ext:"Glacier Grey", int:"Black canvas top", miles:"96,420", stock:"FCC-2402",
+    desc:"A tastefully built International Scout with a soft top, fresh paint, and the right stance. The kind of classic 4×4 we locate on behalf of clients regularly — sorted, dependable, and properly turned out." },
+  { id:3,  title:"911 Carrera",            make:"Porsche",   year:1988, origin:"european", era:"80s", status:"available", size:"s-medium",
+    img:"assets/car-3.jpg",
+    engine:"3.2L flat-six", trans:"5-speed manual (G50)", ext:"Guards Red", int:"Black", miles:"58,300", stock:"FCC-2403",
+    desc:"A G-body 911 Carrera in the colors that defined the 80s — Guards Red over black, with the desirable G50 gearbox. Two-owner history, recent service completed, and ready to drive anywhere." },
+  { id:4,  title:"Scout II (Nashville)",   make:"International", year:1976, origin:"american", era:"70s", status:"sold",      size:"s-small",
+    img:"assets/car-4.jpg",
+    engine:"345 V8", trans:"4-speed automatic", ext:"Forest Green", int:"Tan", miles:"71,800", stock:"FCC-2404",
+    desc:"A nut-and-bolt Scout II finished in deep forest green with a contrasting white roof. Located, inspected, and delivered to a Nashville client to a precise spec." },
+  { id:5,  title:"Pagoda Interior",        make:"Mercedes-Benz", year:1969, origin:"european", era:"60s", status:"available", size:"s-tall",
+    img:"assets/car-6.jpg",
+    engine:"2.8L inline-six", trans:"4-speed automatic", ext:"Ivory", int:"Cognac & cream diamond stitch", miles:"66,910", stock:"FCC-2405",
+    desc:"A W113 Pagoda with a bespoke leather interior — diamond-stitched cognac and cream, restored steering wheel, and the kind of cabin presence that justifies a long drive home." },
+  { id:6,  title:"Pagoda 280 SL",          make:"Mercedes-Benz", year:1970, origin:"european", era:"70s", status:"available", size:"s-medium",
+    img:"assets/car-6.jpg",
+    engine:"2.8L inline-six", trans:"4-speed automatic", ext:"Ivory", int:"Cognac leather", miles:"89,000", stock:"FCC-2406",
+    desc:"A W113 in honest condition with both tops, recent mechanical service, and the kind of patina that takes decades to develop. A driver-quality Pagoda for a client who wants to use it." },
+  { id:7,  title:"GTO Judge",              make:"Pontiac",   year:1969, origin:"american", era:"60s", status:"sold",      size:"s-small",
+    engine:"Ram Air III 400", trans:"4-speed manual", ext:"Carousel Red", int:"Black", miles:"71,440", stock:"FCC-2407",
+    desc:"PHS-documented Judge in its iconic Carousel Red. A high-impact, properly-restored example we placed with a longtime client." },
+  { id:8,  title:"Spider Veloce",          make:"Alfa Romeo", year:1971, origin:"european", era:"70s", status:"available", size:"s-small",
+    engine:"2.0L twin-cam four", trans:"5-speed manual", ext:"Rosso Alfa", int:"Black vinyl", miles:"64,200", stock:"FCC-2408",
+    desc:"A round-tail Veloce with the desirable 2.0L motor — the right Spider, sorted, and pleasantly free of the usual tinworm." },
+  { id:9,  title:"Defender 110",           make:"Land Rover", year:1989, origin:"european", era:"80s", status:"available", size:"s-large",
+    engine:"3.5L V8 (LS swap)", trans:"4-speed automatic", ext:"Coniston Green", int:"Tan leather", miles:"112,000", stock:"FCC-2409",
+    desc:"A galvanized-chassis 110 located in the UK, federalized, and treated to a tasteful LS conversion. The Defender that actually drives like you want it to." },
+  { id:10, title:"2002tii",                make:"BMW",       year:1972, origin:"european", era:"70s", status:"sold",      size:"s-small",
+    engine:"2.0L M10 (Kugelfischer)", trans:"4-speed manual", ext:"Inka Orange", int:"Black", miles:"82,600", stock:"FCC-2410",
+    desc:"A Kugelfischer-injected 02 in the right color combo, sourced for a longtime client and delivered exactly to spec." },
+  { id:11, title:"Challenger R/T",         make:"Dodge",     year:1970, origin:"american", era:"70s", status:"available", size:"s-medium",
+    engine:"440 Magnum", trans:"4-speed manual", ext:"Plum Crazy", int:"Black", miles:"49,300", stock:"FCC-2411",
+    desc:"A fender-tag-correct R/T with the 440 Magnum and the gearbox you want. Recently refurbished cosmetics, all-original sheetmetal." },
+  { id:12, title:"964 Carrera 2",          make:"Porsche",   year:1991, origin:"european", era:"80s", status:"available", size:"s-tall",
+    engine:"3.6L flat-six", trans:"5-speed manual (G50)", ext:"Midnight Blue", int:"Linen", miles:"78,550", stock:"FCC-2412",
+    desc:"A two-owner C2 coupe with a recent top-end service, fresh tires, and the manual gearbox that makes 964 prices what they are." },
+  { id:13, title:"Camaro Z/28",            make:"Chevrolet", year:1969, origin:"american", era:"60s", status:"sold",      size:"s-wide",
+    engine:"DZ-302 V8", trans:"4-speed manual", ext:"Hugger Orange", int:"Black houndstooth", miles:"31,200", stock:"FCC-2413",
+    desc:"A numbers-matching Z/28 with documented ownership history and a recent rotisserie refresh. Retains its original DZ-code 302 and Muncie M21 four-speed." },
+  { id:14, title:"230 SL",                 make:"Mercedes-Benz",  year:1965, origin:"european", era:"60s", status:"sold",      size:"s-small",
+    engine:"2.3L inline-six", trans:"4-speed automatic", ext:"Light Ivory", int:"Cognac MB-Tex", miles:"104,800", stock:"FCC-2414",
+    desc:"A Pagoda in honest, original-paint condition with both hardtop and soft top. Documented California ownership since new." },
+];
+
+const grid = document.getElementById('grid');
+const visibleCount = document.getElementById('visible-count');
+
+function render() {
+  grid.innerHTML = '';
+  CARS.forEach(c => {
+    const el = document.createElement('article');
+    el.className = `car ${c.size}`;
+    el.dataset.origin = c.origin;
+    el.dataset.era = c.era;
+    el.dataset.status = c.status;
+    el.dataset.id = c.id;
+    el.innerHTML = `
+      <div class="imgph ${c.img ? 'has-img' : ''}">
+        ${c.img ? `<img src="${c.img}" alt="${c.make} ${c.title}" />` : `<div class="ph-label">[ ${c.make.toLowerCase().replace(/[^a-z]/g,'')}-${c.year}.jpg ]</div>`}
+      </div>
+      <div class="price-tag ${c.status === 'sold' ? 'sold' : ''}">${c.status === 'sold' ? 'Sold' : 'Inquire'}</div>
+      <div class="car-info">
+        <div class="car-meta">
+          <span>${c.year}</span>
+          <span class="dot"></span>
+          <span>${c.origin === 'american' ? 'American' : 'European'}</span>
+          ${c.status === 'sold' ? '<span class="dot"></span><span class="status sold">Sold</span>' : ''}
+        </div>
+        <h3>${c.make} ${c.title}</h3>
+        <div class="car-spec">${c.engine} · ${c.trans}</div>
+      </div>`;
+    el.addEventListener('click', () => openModal(c));
+    grid.appendChild(el);
+  });
+  applyFilters();
+  updateCounts();
+}
+
+const filters = { origin: 'all', era: 'all', status: 'all' };
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    const v = chip.dataset.value;
+    filters[f] = v;
+    document.querySelectorAll(`.chip[data-filter="${f}"]`).forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    applyFilters();
+  });
+});
+
+function applyFilters() {
+  let count = 0;
+  document.querySelectorAll('.car').forEach(el => {
+    const ok =
+      (filters.origin === 'all' || el.dataset.origin === filters.origin) &&
+      (filters.era === 'all' || el.dataset.era === filters.era) &&
+      (filters.status === 'all' || el.dataset.status === filters.status);
+    el.classList.toggle('hidden', !ok);
+    if (ok) count++;
+  });
+  visibleCount.textContent = count;
+  const existing = grid.querySelector('.empty-state');
+  if (count === 0 && !existing) {
+    const e = document.createElement('div');
+    e.className = 'empty-state';
+    e.textContent = 'No cars match this combination — try widening the filters.';
+    grid.appendChild(e);
+  } else if (count > 0 && existing) {
+    existing.remove();
+  }
+}
+
+function updateCounts() {
+  const total = CARS.length;
+  const am = CARS.filter(c => c.origin === 'american').length;
+  const eu = CARS.filter(c => c.origin === 'european').length;
+  document.getElementById('c-origin-all').textContent = total;
+  document.getElementById('c-origin-american').textContent = am;
+  document.getElementById('c-origin-european').textContent = eu;
+}
+
+// === Modal ===
+const modal = document.getElementById('modal');
+function openModal(c) {
+  document.getElementById('modal-title').innerHTML = `${c.make} <span class="it">${c.title}</span>`;
+  document.getElementById('m-year').textContent = c.year;
+  document.getElementById('m-origin').textContent = c.origin === 'american' ? 'American Muscle' : 'European Classic';
+  document.getElementById('m-status').textContent = c.status === 'sold' ? 'Sold' : 'Available';
+  document.getElementById('m-desc').textContent = c.desc;
+  document.getElementById('m-engine').textContent = c.engine;
+  document.getElementById('m-trans').textContent = c.trans;
+  document.getElementById('m-ext').textContent = c.ext;
+  document.getElementById('m-int').textContent = c.int;
+  document.getElementById('m-miles').textContent = c.miles + ' mi';
+  document.getElementById('m-stock').textContent = c.stock;
+  const mi = document.getElementById('m-imgph');
+  if (c.img) {
+    mi.classList.add('has-img');
+    mi.innerHTML = `<img src="${c.img}" alt="${c.make} ${c.title}" />`;
+  } else {
+    mi.classList.remove('has-img');
+    mi.innerHTML = `<div class="ph-label">[ ${c.make.toLowerCase().replace(/[^a-z]/g,'')}-${c.year}-hero.jpg ]</div>`;
+  }
+  modal.classList.add('open');
+  document.body.classList.add('modal-open');
+}
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.classList.remove('modal-open');
+}
+document.getElementById('modal-close').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// honor ?cat=
+const params = new URLSearchParams(location.search);
+const cat = params.get('cat');
+if (cat === 'american' || cat === 'european') {
+  filters.origin = cat;
+  document.querySelectorAll('.chip[data-filter="origin"]').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.chip[data-filter="origin"][data-value="${cat}"]`).classList.add('active');
+}
+
+render();
+</script>
+</body>
+</html>
